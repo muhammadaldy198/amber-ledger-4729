@@ -1,9 +1,9 @@
 import os
 
 LINE = (
-    "In 2030, siblings will split Mom's furniture in an afternoon, "
-    "then fight for a year over her AI: it knows every birthday "
-    "and who started it."
+    "In 2030, Grandma will teach her kitchen AI every recipe "
+    "except the pinch, so on Sundays it has to call her, "
+    "and she always answers on the third ring."
 )
 
 
@@ -12,6 +12,8 @@ def validate(line):
         raise ValueError("entry must be 1 to 180 characters")
     if "\n" in line or line.strip() != line or not line.strip():
         raise ValueError("entry must be one non-blank line")
+    if len(line.encode("utf-8")) > 180:
+        raise ValueError("entry must fit 180 bytes")
 
 
 def main():
