@@ -1,9 +1,9 @@
 import os
 
 LINE = (
-    "In 2030, Grandma will teach her kitchen AI every recipe "
-    "except the pinch, so on Sundays it has to call her, "
-    "and she always answers on the third ring."
+    "In 2030, a landlord will reject tenants whose AI reference "
+    "letter glows too much, because no assistant calls anyone "
+    "'a delight to house' by accident."
 )
 
 
@@ -14,6 +14,8 @@ def validate(line):
         raise ValueError("entry must be one non-blank line")
     if len(line.encode("utf-8")) > 180:
         raise ValueError("entry must fit 180 bytes")
+    if line.count("2030") != 1:
+        raise ValueError("entry must name 2030 once")
 
 
 def main():
